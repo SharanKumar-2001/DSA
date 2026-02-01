@@ -1,0 +1,39 @@
+package Maze_BackTracking.com;
+
+/* Now here we take the 2D arrays with 3*3 matrix 
+ * index starts with 0 to 2
+ * Initially row starts with 0 and column starts with 0
+ * When we are moving forward we reach the obstacle means here false 
+ * then we cancel the next call or that way
+ * Finally we find the number ways  */
+
+public class Maze_problem_With_Obstacles_or_Restrictions {
+	public static void main(String[] args) {
+		String proccessed = "";
+		boolean board[][] = { { true, true, true }, { true, false, true }, { true, true, true } };
+
+		pathRestrictions(proccessed, board, 0, 0);
+
+	}
+
+	static void pathRestrictions(String p, boolean[][] maze, int r, int c) {
+		if (r == maze.length - 1 && c == maze[0].length - 1) {
+			System.out.println(p);
+			return;
+		}
+		if (maze[r][c]==false) { // if(!maze[r][c])
+			return;
+		}
+
+		if (r < maze.length - 1) {
+
+			pathRestrictions(p + 'D', maze, r + 1, c);
+		}
+		if (c < maze[0].length - 1) {
+
+			pathRestrictions(p + 'R', maze, r, c + 1);
+		}
+
+	}
+
+}
